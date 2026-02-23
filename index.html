@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doina Turcan | Your Brows, Your Rules</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #000;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* Background luxury glow */
+body::before {
+    content: "";
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(212,175,55,0.25), transparent 70%);
+    top: -200px;
+    right: -200px;
+    z-index: 0;
+}
+
+section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.container {
+    max-width: 700px;
+    width: 100%;
+}
+
+/* Fade animation */
+.fade {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1.2s ease;
+}
+
+.fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Typography */
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    letter-spacing: 4px;
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: #ccc;
+    margin-bottom: 50px;
+}
+
+/* Services */
+.services div {
+    margin: 15px 0;
+    font-size: 18px;
+    color: #f5e6b3;
+}
+
+/* Highlight */
+.highlight {
+    margin: 50px 0;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #999;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 16px;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    border-radius: 40px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.4s ease;
+}
+
+.btn:hover {
+    background: linear-gradient(45deg, #d4af37, #f5e6b3);
+    color: #000;
+    transform: scale(1.05);
+}
+
+.footer {
+    margin-top: 60px;
+    font-size: 12px;
+    color: #666;
+}
+
+@media(max-width: 600px){
+    h1 {
+        font-size: 34px;
+    }
+    .services div {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section>
+<div class="container fade">
+
+<h1>DOINA TURCAN</h1>
+<div class="subtitle">Your Brows, Your Rules</div>
+
+<div class="services">
+    <div>✨ Stirilizare</div>
+    <div>✨ Stirilizare și Vopsire</div>
+    <div>✨ Laminare și vopsire gene/sprâncene</div>
+    <div>✨ Micropigmentare</div>
+</div>
+
+<div class="highlight">
+FRUMUSEȚE • PREȚ BUN • CALITATE EXCELENTĂ
+</div>
+
+<div class="buttons">
+
+<!-- PROGRAMARE -->
+<a href="https://siteul-tau.ro" target="_blank" class="btn">
+📅 PROGRAMEAZĂ-TE ONLINE
+</a>
+
+<!-- INSTAGRAM DM -->
+<a href="https://ig.me/m/DoinaTurcan" target="_blank" class="btn">
+💬 TRIMITE MESAJ PE INSTAGRAM
+</a>
+
+<!-- TELEFON -->
+<a href="tel:061056325" class="btn">
+📞 SUNĂ ACUM – 061056325
+</a>
+
+</div>
+
+<div class="footer">
+Eleganță. Precizie. Perfecțiune.
+</div>
+
+</div>
+</section>
+
+<script>
+// Fade la scroll
+const faders = document.querySelectorAll('.fade');
+const appearOptions = { threshold: 0.3 };
+const appearOnScroll = new IntersectionObserver(function(entries, observer){
+    entries.forEach(entry => {
+        if(!entry.isIntersecting) return;
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+    });
+}, appearOptions);
+
+faders.forEach(fader => {
+    appearOnScroll.observe(fader);
+});
+</script>
+
+</body>
+</html>
